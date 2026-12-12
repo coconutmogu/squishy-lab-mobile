@@ -1,0 +1,11 @@
+import { chromium } from '@playwright/test';
+import fs from 'node:fs';
+const browser=await chromium.launch({headless:true,args:['--use-angle=swiftshader','--enable-webgl']});
+const page=await browser.newPage({viewport:{width:1280,height:800}});
+const errors=[],responses=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});page.on('response',r=>{if(r.url().includes('.glb'))responses.push({url:r.url(),status:r.status()})});
+await page.goto('http://127.0.0.1:5173');await page.getByText('真实模型已就绪',{exact:true}).waitFor({timeout:120000});await page.waitForTimeout(2000);
+const info=await page.evaluate(()=>{const h=window.labModel;return {meshes:h.meshes.length,vertices:h.meshes[0].geometry.attributes.position.count,texture:!!h.meshes[0].material.map,textureSize:[h.meshes[0].material.map.image.width,h.meshes[0].material.map.image.height],canvas:!!document.querySelector('canvas').getContext('webgl2')}});
+await page.screenshot({path:'outputs/render-initial.png'});
+await page.mouse.move(650,400);await page.mouse.down();await page.mouse.move(880,450,{steps:15});await page.mouse.up();await page.waitForTimeout(1200);await page.screenshot({path:'outputs/render-rotated.png'});
+await page.mouse.wheel(0,-300);await page.waitForTimeout(1200);await page.screenshot({path:'outputs/render-zoomed.png'});
+const report={errors,responses,info};fs.writeFileSync('outputs/browser-verification.json',JSON.stringify(report,null,2));console.log(report);await browser.close();if(errors.length||!info.texture||responses[0]?.status!==200)process.exit(1);

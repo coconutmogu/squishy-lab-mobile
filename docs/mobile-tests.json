@@ -1,0 +1,24 @@
+{
+  "errors": [],
+  "requests": [],
+  "toys": [
+    {
+      "id": "lychee",
+      "collapsed": "false",
+      "pressure": 0,
+      "recovering": 1,
+      "vertices": 299946,
+      "hasMap": true,
+      "restored": true
+    },
+    {
+      "id": "toast",
+      "collapsed": "false",
+      "pressure": 0,
+      "recovering": 1,
+      "vertices": 299581,
+      "hasMap": true,
+      "restored": true
+    }
+  ]
+}

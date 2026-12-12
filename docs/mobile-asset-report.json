@@ -1,0 +1,44 @@
+[
+  {
+    "name": "chair",
+    "beforeFaces": 499974,
+    "afterFaces": 39996,
+    "bytes": 4790192
+  },
+  {
+    "name": "sofa",
+    "beforeFaces": 500000,
+    "afterFaces": 39999,
+    "bytes": 5007536
+  },
+  {
+    "name": "plant",
+    "beforeFaces": 500000,
+    "afterFaces": 90000,
+    "bytes": 10460608
+  },
+  {
+    "name": "lamp",
+    "beforeFaces": 499966,
+    "afterFaces": 39997,
+    "bytes": 4623620
+  },
+  {
+    "name": "pink-table",
+    "beforeFaces": 499594,
+    "afterFaces": 39966,
+    "bytes": 4732972
+  },
+  {
+    "name": "lychee",
+    "beforeFaces": 499970,
+    "afterFaces": 99994,
+    "bytes": 14225608
+  },
+  {
+    "name": "toast",
+    "beforeFaces": 499570,
+    "afterFaces": 99913,
+    "bytes": 13704296
+  }
+]
