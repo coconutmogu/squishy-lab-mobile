@@ -1,5 +1,9 @@
 # Squishy Lab 手机公网版
 
+在线体验：https://coconutmogu.github.io/squishy-lab-mobile/
+
+无需登录，无需同一Wi-Fi，开发电脑关机后仍可访问。首次下载约15MiB模型。
+
 在手机或电脑浏览器打开已部署的HTTPS地址即可体验，不需要启动开发者电脑。模型和识别资源均由站点提供。
 
 - 房间点桌面，近景选择荔枝或吐司。
@@ -17,4 +21,4 @@
 
 Node.js 24，`npm ci` 安装锁定依赖；`npm run dev -- --port 5174` 本机调试；`npm run build` 输出dist，静态托管即可。URL使用根路径资源及hash路由。触摸仿真测试为scripts/verify-mobile.mjs（需Playwright Chromium和本地服务）。
 
-实际截图和测试记录见docs。完整原始GLB及桌面版本保留在独立私有仓库 coconutmogu/squishy-lab；此仓库为手机版本，不覆盖桌面项目。
+实际截图和测试记录见docs。完整原始GLB及桌面版本保留在原桌面仓库 coconutmogu/squishy-lab；此仓库为手机版本，不覆盖桌面项目。
